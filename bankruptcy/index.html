@@ -471,7 +471,7 @@ const fmt = n => {
 const disc = it => Math.round((1 - it.price/it.market) * 100);
 const enc = s => encodeURIComponent(s);
 const kakao = it => "https://map.kakao.com/link/search/" + enc(it.addr);
-const naver = it => "https://new.land.naver.com/search?query=" + enc(it.addr);
+const naver = it => "https://search.naver.com/search.naver?where=nexearch&query=" + enc("네이버부동산 " + it.addr);
 const noticeUrl = it => "https://www.scourt.go.kr/portal/notice/realestate/RealNoticeView.work?pageIndex=" + it.page + "&bub_cd=&searchWord=&searchOption=&seq_id=" + it.seq;
 
 const state = {grade:"all", type:"all", region:"all", sort:"disc"};
