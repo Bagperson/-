@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>파산자공매 저평가·유동성 자산 리포트 | 2026.12.04</title>
+<meta name="description" content="대법원 회생·파산 자산 매각공고(파산자공매) 489건을 전수 검토해, 거래가 되는 입지이면서 시세 대비 저렴한 물건 12건을 선별한 리포트. 2026-12-04 기준.">
+<meta name="theme-color" content="#0b1b33">
+<style>
+:root{
+  --bg:#f4f6fa; --card:#ffffff; --ink:#101828; --ink2:#475467; --ink3:#667085;
+  --line:#e4e7ec; --line2:#d0d5dd;
+  --navy:#0b1b33; --navy2:#13294b;
+  --green:#067647; --green-bg:#ecfdf3; --green-line:#a6f4c5;
+  --amber:#b54708; --amber-bg:#fffaeb; --amber-line:#fedf89;
+  --blue:#175cd3; --blue-bg:#eff8ff;
+  --red:#b42318;
+  --r:16px; --shadow:0 1px 2px rgba(16,24,40,.05), 0 8px 24px -12px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  line-height:1.6; letter-spacing:-.01em; word-break:keep-all;
+}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#0b1b33 0%,#122a4d 55%,#0e2340 100%);color:#fff;padding:36px 0 30px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9fd3ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:999px}
+.hero h1{margin:16px 0 10px;font-size:clamp(25px,4.4vw,40px);line-height:1.22;font-weight:850;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:#7dd3fc}
+.hero p.lead{margin:0;max-width:760px;color:#c8d6e8;font-size:clamp(14px,1.7vw,16px)}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 14px}
+.stat b{display:block;font-size:clamp(19px,2.6vw,26px);font-weight:850;letter-spacing:-.02em;line-height:1.2}
+.stat span{display:block;font-size:11.5px;color:#a9bdd6;margin-top:4px;font-weight:600}
+@media(max-width:640px){.statrow{grid-template-columns:repeat(2,1fr)}.hero{padding:28px 0 24px}}
+
+/* notice */
+.callout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.callout h3{margin:0 0 6px;font-size:14px;color:var(--amber)}
+.callout p{margin:0;font-size:13.5px;color:var(--ink2)}
+
+section{padding:30px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:clamp(18px,2.4vw,22px);letter-spacing:-.02em}
+.sec-head p{margin:0;font-size:13px;color:var(--ink3)}
+
+/* guide */
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.guides{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.guides{grid-template-columns:1fr}}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow)}
+.guide b{display:block;font-size:14px;margin-bottom:4px}
+.guide span{display:block;font-size:12.8px;color:var(--ink2)}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:30;background:rgba(244,246,250,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0;margin-top:8px}
+.ctl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{appearance:none;border:1px solid var(--line2);background:#fff;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.15s}
+.chip:hover{border-color:#98a2b3}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sep{width:1px;height:22px;background:var(--line2);margin:0 2px}
+select{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink2);border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 30px 7px 11px;appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 10px center}
+.count{margin-left:auto;font-size:12.5px;color:var(--ink3);font-weight:700}
+@media(max-width:720px){.count{margin-left:0;width:100%}}
+
+/* table */
+.tablewrap{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
+thead th{position:sticky;top:0;background:#f9fafb;border-bottom:1px solid var(--line);text-align:left;padding:11px 12px;font-size:11.5px;color:var(--ink3);font-weight:800;letter-spacing:.02em;white-space:nowrap}
+tbody td{border-bottom:1px solid #f2f4f7;padding:11px 12px;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fcfcfd}
+.tname{font-weight:800;font-size:13.5px;line-height:1.35}
+.taddr{font-size:11.8px;color:var(--ink3);margin-top:2px}
+.taddr a{text-decoration:none;border-bottom:1px dotted #98a2b3}
+.taddr a:hover{color:var(--blue)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.disc{display:inline-block;font-weight:850;color:var(--red);font-size:13px}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.b-rec{background:var(--green-bg);color:var(--green);border:1px solid var(--green-line)}
+.b-con{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.mini{font-size:11.5px;color:var(--ink3);font-weight:600;white-space:nowrap}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card.rec{border-top:4px solid var(--green)}
+.card.con{border-top:4px solid #f79009}
+.card-h{padding:16px 18px 12px}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.tag{font-size:11px;font-weight:700;color:var(--ink2);background:#f2f4f7;border-radius:6px;padding:3px 7px}
+.card h3{margin:0;font-size:17.5px;letter-spacing:-.02em;line-height:1.32}
+.card .addr{margin:5px 0 0;font-size:12.5px;color:var(--ink3)}
+.card .addr a{text-decoration:none;border-bottom:1px dotted #98a2b3}
+.pricebox{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:14px 18px 0;padding:13px 14px;background:#f9fafb;border:1px solid var(--line);border-radius:12px}
+.pricebox .p1{font-size:11.5px;color:var(--ink3);font-weight:700}
+.pricebox .p2{font-size:clamp(21px,3vw,26px);font-weight:900;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.pricebox .p3{text-align:right;font-size:11.5px;color:var(--ink3);line-height:1.45}
+.pricebox .p3 b{display:block;font-size:15px;color:var(--red);font-weight:900;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:12px 18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fact{padding:9px 12px;border-bottom:1px solid #f2f4f7;font-size:12.5px}
+.fact:nth-child(odd){border-right:1px solid #f2f4f7}
+.fact:nth-last-child(-n+2){border-bottom:0}
+.fact b{display:block;font-size:10.8px;color:var(--ink3);font-weight:700;margin-bottom:2px;letter-spacing:.02em}
+.fact span{font-weight:700}
+.rounds{margin:12px 18px 0;display:flex;gap:6px;flex-wrap:wrap}
+.rounds .r{font-size:11.5px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line2);border-radius:8px;padding:4px 8px;font-variant-numeric:tabular-nums}
+.rounds .r.now{background:var(--navy);color:#fff;border-color:var(--navy)}
+.block{margin:14px 18px 0}
+.block h4{margin:0 0 5px;font-size:12px;color:var(--ink3);letter-spacing:.04em;font-weight:800}
+.block p{margin:0;font-size:13px;color:var(--ink2)}
+.block ul{margin:0;padding-left:16px;font-size:12.8px;color:var(--ink2)}
+.block li{margin:2px 0}
+.src{font-size:11.8px;color:var(--ink3);margin-top:6px;line-height:1.5}
+.card-f{margin-top:auto;padding:14px 18px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);background:#fcfcfd}
+.btn{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;font-weight:800;text-decoration:none;border-radius:9px;padding:8px 11px;border:1px solid var(--line2);background:#fff;color:var(--ink2)}
+.btn:hover{border-color:#98a2b3}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy2)}
+.tel{margin-left:auto;font-size:12px;color:var(--ink2);font-weight:700;white-space:nowrap}
+.tel a{text-decoration:none;border-bottom:1px dotted #98a2b3}
+@media(max-width:520px){.facts{grid-template-columns:1fr}.fact:nth-child(odd){border-right:0}.fact:nth-last-child(2){border-bottom:1px solid #f2f4f7}.tel{margin-left:0;width:100%}}
+
+/* exclude */
+.excl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.excl{grid-template-columns:1fr}}
+.excl div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.excl b{display:block;font-size:13.5px;margin-bottom:4px}
+.excl span{font-size:12.6px;color:var(--ink2)}
+footer{background:var(--navy);color:#a9bdd6;padding:26px 0 40px;margin-top:20px;font-size:12px;line-height:1.7}
+footer b{color:#fff}
+footer a{color:#9fd3ff;text-decoration:none}
+.empty{padding:40px;text-align:center;color:var(--ink3);font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">대법원 회생·파산 자산 매각공고 · 파산자공매</span>
+    <h1>거래되는 입지의 <em>저평가 물건</em>만 골랐습니다</h1>
+    <p class="lead">2026년 12월 4일 기준, 대법원 파산자공매 게시판의 <b>전체 489건</b>을 훑고 부동산 공고문 <b>215건</b>을 원문으로 열어 확인했습니다. 그중 지금 입찰이 살아 있고, 서울·부산의 수요가 확인되는 입지에서 시세보다 크게 낮게 나온 물건만 추렸습니다.</p>
+    <div class="statrow">
+      <div class="stat"><b>489건</b><span>전체 공고 검토 (49페이지)</span></div>
+      <div class="stat"><b>215건</b><span>부동산 공고문 원문 확인</span></div>
+      <div class="stat"><b>7건</b><span>핵심 추천 (기준 충족)</span></div>
+      <div class="stat"><b>5건</b><span>조건부 검토</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="callout">
+    <h3>먼저 읽어 주세요 — 이 목록의 성격</h3>
+    <p>파산자공매는 법원 경매와 다릅니다. 파산관재인이 주관하고 <b>1명만 입찰해도 성립</b>하며, 유찰될 때마다 회차별로 최저가가 10~20%씩 내려갑니다. 대신 <b>권리·점유·체납을 매수인이 그대로 인수</b>하는 조건이 많고, 매각 결과를 법원이 공지하지 않습니다. 아래 금액은 모두 <b>공고문에 적힌 현재 회차 최저매각가</b>이고, ‘추정 시세’는 국토교통부 실거래·KB시세·인근 시세로 교차 확인한 참고값입니다. 실제 입찰 전 등기부등본·건축물대장·현장 확인과 관재인 전화 확인이 필수입니다.</p>
+  </div>
+</div>
+
+<section class="wrap" aria-labelledby="guide-h">
+  <div class="sec-head">
+    <h2 id="guide-h">파산자공매, 일반 경매와 무엇이 다른가</h2>
+    <p>입찰 전에 반드시 확인할 6가지</p>
+  </div>
+  <div class="guides">
+    <div class="guide"><b>① 1명 입찰도 성립</b><span>최저가 이상 최고가 응찰자가 낙찰. 응찰자가 없으면 다음 회차로 넘어가며 최저가가 내려갑니다. 급하지 않다면 차회차가 유리합니다.</span></div>
+    <div class="guide"><b>② 매각은 법원 허가 조건</b><span>낙찰 뒤 파산법원의 매각허가를 받아야 효력이 생깁니다. 불허가 시 입찰보증금은 이자 없이 반환됩니다.</span></div>
+    <div class="guide"><b>③ 보증금 10%, 잔금 7~14일</b><span>입찰보증금은 최저가(또는 응찰가)의 10%. 낙찰 시 계약금으로 전환되고, 잔금은 계약 후 7~10영업일 안에 내야 합니다.</span></div>
+    <div class="guide"><b>④ 권리는 ‘현황대로’ 인수</b><span>임차보증금 반환채무, 유치권, 체납관리비, 명도 책임이 매수인에게 넘어올 수 있습니다. 공고문의 ‘유의사항’이 계약조건입니다.</span></div>
+    <div class="guide"><b>⑤ 매각 결과는 비공개</b><span>법원은 낙찰 결과를 알려주지 않습니다. 응찰 전 관재인 사무실에 전회차 매각 여부를 전화로 확인해야 헛입찰을 피합니다.</span></div>
+    <div class="guide"><b>⑥ 등기·세금은 매수인 부담</b><span>취득세·등기비용·제세공과금은 별도. 일부 물건은 세금계산서 발행 불가, 농지취득자격증명 필요, 상속등기 선행 같은 특수조건이 붙습니다.</span></div>
+  </div>
+</section>
+
+<div class="controls" id="controls">
+  <div class="wrap">
+    <div class="ctl-row">
+      <button class="chip" data-filter="grade" data-value="all" aria-pressed="true">전체</button>
+      <button class="chip" data-filter="grade" data-value="rec" aria-pressed="false">핵심 추천</button>
+      <button class="chip" data-filter="grade" data-value="con" aria-pressed="false">조건부</button>
+      <span class="sep"></span>
+      <button class="chip" data-filter="type" data-value="all" aria-pressed="true">유형 전체</button>
+      <button class="chip" data-filter="type" data-value="아파트" aria-pressed="false">아파트</button>
+      <button class="chip" data-filter="type" data-value="오피스텔" aria-pressed="false">오피스텔</button>
+      <button class="chip" data-filter="type" data-value="빌라" aria-pressed="false">빌라·다세대</button>
+      <span class="sep"></span>
+      <button class="chip" data-filter="region" data-value="all" aria-pressed="true">지역 전체</button>
+      <button class="chip" data-filter="region" data-value="서울" aria-pressed="false">서울</button>
+      <button class="chip" data-filter="region" data-value="부산" aria-pressed="false">부산</button>
+      <button class="chip" data-filter="region" data-value="경기" aria-pressed="false">경기</button>
+      <select id="sort" aria-label="정렬">
+        <option value="disc">할인율 높은 순</option>
+        <option value="price">최저가 낮은 순</option>
+        <option value="deadline">마감 임박 순</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section aria-labelledby="tbl-h" style="padding-bottom:6px">
+    <div class="sec-head">
+      <h2 id="tbl-h">한눈 요약</h2>
+      <p>주소를 누르면 카카오맵이 새 탭으로 열립니다</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>등급</th><th>물건</th><th>유형·면적</th><th>현재 최저가</th><th>추정 시세</th><th>할인율</th><th>입찰 마감</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="cards-h" style="padding-top:18px">
+    <div class="sec-head">
+      <h2 id="cards-h">물건별 상세</h2>
+      <p>금액·일정은 공고문 원문 기준</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="empty" id="empty" hidden>조건에 맞는 물건이 없습니다.</div>
+  </section>
+
+  <section aria-labelledby="excl-h">
+    <div class="sec-head">
+      <h2 id="excl-h">이번에 뺀 물건, 이유</h2>
+      <p>억지로 채우지 않았습니다</p>
+    </div>
+    <div class="excl">
+      <div><b>지분 매각 (공유지분)</b><span>예: 부산 구포동 경원골든아파트 906호의 7분의 2 지분. 단독 사용·처분이 안 되고 공유자와의 분할협의가 필요해 초보자에게 부적합.</span></div>
+      <div><b>임야·농지·도로</b><span>전체 부동산 공고의 다수를 차지. 농지취득자격증명이 필요하고, 맹지·도로 지분은 환금성이 거의 없습니다.</span></div>
+      <div><b>근저당·보증금 ‘인수’ 조건</b><span>예: 시흥 정왕동 오피스텔은 입찰가 0원이지만 신한은행 근저당 1.5억을 인수, 고양 원흥 오피스텔은 보증금 1.7억 승계. 표시가가 실제 부담과 다릅니다.</span></div>
+      <div><b>초소형 분할상가</b><span>예: 구로 신구로자이 나인스에비뉴 2층 052호(6회 200만원). 실사용·임대가 어려운 쪼개기 상가라 시세 비교 자체가 무의미.</span></div>
+      <div><b>불법점유자 있는 물건</b><span>예: 화곡동 킹덤그레이스 301호. HUG 임차권은 말소되지만 무단 점유자가 있어 명도 소송 리스크.</span></div>
+      <div><b>할인율이 미미한 물건</b><span>예: 김포 구래동 중일라크리움 1411호(2회 7,000만, 시세 7,600~8,500만). 대단지·역세권이지만 메리트가 10% 안팎에 그침.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>파산자공매 저평가·유동성 자산 리포트</b> · 조사 기준일 2026-12-04 · 작성 보조: Pickle</p>
+    <p>출처: 대법원 회생·파산 자산 매각 안내 공고게시판(<a href="https://www.scourt.go.kr/portal/notice/realestate/RealNoticeList.work" target="_blank" rel="noopener noreferrer">scourt.go.kr</a>) 공고문 원문, 국토교통부 실거래가 공개시스템, KB부동산 시세, 인근 중개 시세. 시세는 참고 추정치이며 감정평가가 아닙니다.</p>
+    <p>본 자료는 정보 제공 목적이며 투자 권유가 아닙니다. 입찰 전 반드시 등기사항전부증명서·건축물대장·매각공고 원문을 확인하고, 파산관재인에게 점유·명도·전회차 매각 여부를 문의하세요.</p>
+  </div>
+</footer>
+
+<script>
+const DATA = [
+  {
+    id:"busan-jeoryeong", grade:"rec", type:"아파트", region:"부산",
+    name:"절영아파트 209동 404호",
+    addr:"부산광역시 영도구 동삼동 510-2", road:"부산광역시 영도구 와치로 231",
+    caseNo:"2025하단101844", court:"부산회생법원", mgr:"변호사 김다영", tel:"051-506-9020",
+    area:"전용 46.27㎡ (14.0평)", share:"전체 (단독 소유)",
+    price:50000000, round:"5회차", deadline:"2026-12-10 16:00", deadlineLabel:"12/10(목) 16:00",
+    bid:"등기우편 입찰만 (방문 불가)", deposit:"최저가의 10% (500만원)",
+    prev:[["1회 11/12","7,000만"],["2회 11/19","6,500만"],["3회 11/26","6,000만"],["4회 12/3","5,500만"],["5회 12/10","5,000만"]],
+    market:98000000, marketLabel:"9,800만",
+    marketSrc:"국토교통부 실거래 2026-12-01 19층 9,800만원(46.27㎡). 최근 3개월 평균 9,905만원, 1년 범위 7,700만~1억2,900만원. 전세 중위 8,200~8,800만원.",
+    marketNote:"시세 기준: 최근 실거래 9,800만원",
+    liquidity:"최근 1년 매매 39건·전세 37건이 신고된 1,340세대 대단지. 영도구에서 거래 건수 7위로 환금성은 확인됩니다. 다만 영도구는 2022년 고점(1.6억) 대비 40% 이상 내려온 지역이라 추가 하락 위험이 있습니다.",
+    rights:["가압류·압류는 파산관재인이 매매 시 해제 예정","점유·명도 조건은 공고문에 명시 없음 → 입찰 전 관재인 확인 필수","1995년 준공 32년차, 대수선·설비 노후 가능"],
+    caution:["5회차가 마지막 회차 — 이후 임의매각·환가포기로 전환될 수 있음","전세가율 87~93%로 매매가와 전세가 차이가 작음"],
+    seq:"36083", page:"40"
+  },
+  {
+    id:"mapo-hanshin", grade:"rec", type:"빌라", region:"서울",
+    name:"한신지우빌 202호",
+    addr:"서울특별시 마포구 신수동 62-82", road:"서울특별시 마포구 대흥로11안길 20",
+    caseNo:"2023하단103767", court:"서울회생법원", mgr:"변호사 이정현", tel:"02-537-6489",
+    area:"전용 29.91㎡ 추정 (약 9.0평)", share:"전체 (단독 소유)",
+    price:171000000, round:"5회차", deadline:"2026-12-31", deadlineLabel:"12/31(목)",
+    bid:"등기우편 입찰 (서초대로49길 18, 203호)", deposit:"최저가의 10% (1,710만원)",
+    prev:[["1회 12/8","2억8,500만"],["2회 12/14","2억5,650만"],["3회 12/18","2억2,800만"],["4회 12/24","1억9,950만"],["5회 12/31","1억7,100만"]],
+    market:357000000, marketLabel:"3억5,700만",
+    marketSrc:"국토교통부 실거래 2025-02-21 4층 3억5,700만원(전용 29.95㎡). 전세 2025-10~11 2억6,000만~2억9,500만원(29.91㎡). 202호 임차보증금 2억8,500만원과 전세 시세가 일치.",
+    marketNote:"시세 기준: 2025.02 실거래 3억5,700만원",
+    liquidity:"2018년 준공 14세대 소규모. 매매 신고 8건·전월세 19건으로 거래는 꾸준한 편. 6호선 대흥역 도보 410m, 마포·신촌 생활권으로 임차 수요가 두텁습니다.",
+    rights:["HUG가 임차보증금을 지급하고 임차권등기를 말소 — 매수인은 보증금 반환채무를 인수하지 않음","잔여 임대차보증금반환채무도 미승계 확약","현황대로 인수, 하자·권리 담보 없음"],
+    caution:["세대당 주차 0.6대 — 주차 민원 가능","건물·호실 면적은 공고문 미기재, 건축물대장 확인 필요"],
+    seq:"36522", page:"5"
+  },
+  {
+    id:"yangcheon-timeart", grade:"rec", type:"빌라", region:"서울",
+    name:"타임아트빌 202호",
+    addr:"서울특별시 양천구 신정동 974-13", road:"서울특별시 양천구 은행정로7길 48",
+    caseNo:"2023하단101671", court:"서울회생법원", mgr:"변호사 이기덕", tel:"1644-5512",
+    area:"전용 29.73㎡ 추정 (약 9.0평)", share:"전체 (단독 소유)",
+    price:183680000, round:"3회차", deadline:"2026-12-07 18:00", deadlineLabel:"12/7(월) 18:00",
+    bid:"등기우편 입찰 (서초동 구산빌딩)", deposit:"입찰금의 10%",
+    prev:[["1회 11/25","2억8,700만"],["2회 12/1","2억2,960만"],["3회 12/7","1억8,368만"]],
+    market:356880000, marketLabel:"3억5,688만",
+    marketSrc:"국토교통부 실거래 2026-06-22 4층 3억5,688만원(전용 29.73㎡). 전세 2026-09-22 2억3,000만원. 같은 건물 303호는 2026-11-05 법원경매에서 4억5,500만원에 낙찰(감정가 4억3,700만원) — 수요가 실재함을 보여주는 사례.",
+    marketNote:"시세 기준: 2026.06 실거래 3억5,688만원",
+    liquidity:"2020년 준공 15세대. 신정네거리역 도보 230m 역세권. 2026년에만 매매 2건(2월 34.92㎡ 5억, 6월 29.73㎡ 3.57억)과 전세·월세가 이어져 소형 주거 수요가 확인됩니다.",
+    rights:["HUG 임차권등기 말소 예정(매매대금 수령 후 약 2주) — 보증금 채무 미승계","매수인이 인도·명도 책임 부담","가압류·압류는 계약 시 정리"],
+    caution:["명도 책임이 매수인에게 있음 — 점유자 유무를 관재인에게 확인","3회차 마감이 12/7로 가장 임박"],
+    seq:"36310", page:"26"
+  },
+  {
+    id:"mapo-deoraum", grade:"rec", type:"빌라", region:"서울",
+    name:"더라움 씨동 503호",
+    addr:"서울특별시 마포구 동교동 185-7", road:"서울특별시 마포구 신촌로10길 9",
+    caseNo:"2023하단103767", court:"서울회생법원", mgr:"변호사 이정현", tel:"02-537-6489",
+    area:"전용 30.5~34.5㎡ 추정 (약 9~10평)", share:"전체 (단독 소유)",
+    price:211200000, round:"5회차", deadline:"2026-12-31", deadlineLabel:"12/31(목)",
+    bid:"등기우편 입찰 (서초대로49길 18, 203호)", deposit:"최저가의 10% (2,112만원)",
+    prev:[["1회 12/8","3억5,200만"],["2회 12/14","3억1,680만"],["3회 12/18","2억8,160만"],["4회 12/24","2억4,640만"],["5회 12/31","2억1,120만"]],
+    market:394000000, marketLabel:"3억9,400만",
+    marketSrc:"국토교통부 실거래 2025-12-05 2층 3억9,400만원(전용 30.54㎡). 39.49㎡는 2025-04 4억9,300만원. 전세 30.5㎡ 3억~3억3,000만원(2026.03~10), 34.54㎡ 3억5,400만원.",
+    marketNote:"시세 기준: 2025.12 실거래 3억9,400만원",
+    liquidity:"2018년 준공 3개동 39세대. 매매 51건·전세 78건·월세 18건이 신고된 활발한 단지. 홍대입구역·신촌역 도보 8분으로 임차 수요가 매우 두텁습니다.",
+    rights:["HUG 임차권등기 말소 — 보증금 반환채무 미승계","현황대로 인수, 하자 담보 없음"],
+    caution:["전세가율 91%로 높아 매매가 조정 시 전세보증금 회수 위험","호실 면적 미기재 — 503호 실제 면적은 등기부 확인"],
+    seq:"36524", page:"5"
+  },
+  {
+    id:"yeongdeungpo-brilliant", grade:"rec", type:"빌라", region:"서울",
+    name:"브릴리언트선유 301호",
+    addr:"서울특별시 영등포구 양평동5가 71-2", road:"서울특별시 영등포구 양평로22가길 6-1",
+    caseNo:"2023하단103767", court:"서울회생법원", mgr:"변호사 이정현", tel:"02-537-6489",
+    area:"전용 21.06㎡ 추정 (약 6.4평)", share:"전체 (단독 소유)",
+    price:198000000, round:"5회차", deadline:"2026-12-31", deadlineLabel:"12/31(목)",
+    bid:"등기우편 입찰 (서초대로49길 18, 203호)", deposit:"최저가의 10% (1,980만원)",
+    prev:[["1회 12/8","3억3,000만"],["2회 12/14","2억9,700만"],["3회 12/18","2억6,400만"],["4회 12/24","2억3,100만"],["5회 12/31","1억9,800만"]],
+    market:331000000, marketLabel:"3억3,100만",
+    marketSrc:"국토교통부 실거래 2021-08-31 2층 3억3,100만원(전용 21.06㎡), 최고 3억6,300만원. 2026-10 전세 3억~3억2,300만원(27.53㎡). 2026년 공시가격 2억1,000만원(21㎡).",
+    marketNote:"시세 기준: 2021 실거래 3억3,100만원 + 2026 전세 3억",
+    liquidity:"2020년 준공 12세대. 전세·월세 거래는 꾸준하지만 2021년 이후 매매 신고가 없어 매매 유동성은 낮은 편. 선유도·당산 생활권, 양평동 역세권 배후.",
+    rights:["HUG 임차권등기 말소 — 보증금 반환채무 미승계","현황대로 인수"],
+    caution:["최근 매매 실거래 공백 → 시세는 전세·공시가 기반 추정","6.4평 초소형, 재판매 시 수요층 제한"],
+    seq:"36520", page:"5"
+  },
+  {
+    id:"gangseo-wontower", grade:"rec", type:"오피스텔", region:"서울",
+    name:"원타워5차오피스텔 208호",
+    addr:"서울특별시 강서구 화곡동 987-7", road:"서울특별시 강서구 화곡로 289",
+    caseNo:"2024하단1015", court:"서울회생법원", mgr:"변호사 강신우", tel:"02-2135-1290",
+    area:"전용 17.04㎡ (5.2평)", share:"전체 (단독 소유)",
+    price:86016000, round:"4회차", deadline:"2026-12-16 15:00", deadlineLabel:"12/16(수) 15:00",
+    bid:"등기우편 입찰 (반포대로24길 96, 202호)", deposit:"최저가의 10% (860만원)",
+    prev:[["1회 11/25","1억6,800만"],["2회 12/2","1억3,440만"],["3회 12/9","1억752만"],["4회 12/16","8,601만"]],
+    market:151000000, marketLabel:"1억5,100만",
+    marketSrc:"KB부동산 KB시세 2026-11-27 1억5,100만원(31.1㎡ 공급/17.04㎡ 전용). 최근 실거래 2026-02-20 1억5,000만원, 2025-12-30 1억8,300만원. 현재 매물 호가 1억7,500만원.",
+    marketNote:"시세 기준: KB시세 1억5,100만원",
+    liquidity:"2021년 준공 253세대. 최근 1년 매매 2건·전세 13건, 전체 거래 80건으로 화곡동에서 거래가 많은 오피스텔. 5호선 화곡역·우장산역 생활권, 1인 가구 임차 수요 풍부.",
+    rights:["HUG 임차권등기 말소 — 보증금 반환채무 미승계","가압류는 관재인이 집행해제"],
+    caution:["임차보증금 1억6,800만원이 현재 KB시세(1억5,100만)를 웃돎 — 시작가가 보증금 기준으로 높게 잡힌 물건","5평 초소형, 공실 시 임대 전환 필요"],
+    seq:"36345", page:"22"
+  },
+  {
+    id:"gwangjin-cityheim", grade:"rec", type:"빌라", region:"서울",
+    name:"시티하임 비동 201호",
+    addr:"서울특별시 광진구 군자동 88-37", road:"서울특별시 광진구 능동로25길 31",
+    caseNo:"2023하단103767", court:"서울회생법원", mgr:"변호사 이정현", tel:"02-537-6489",
+    area:"전용 18.01㎡ 추정 (약 5.5평)", share:"전체 (단독 소유)",
+    price:154200000, round:"5회차", deadline:"2026-12-31", deadlineLabel:"12/31(목)",
+    bid:"등기우편 입찰 (서초대로49길 18, 203호)", deposit:"최저가의 10% (1,542만원)",
+    prev:[["1회 12/8","2억5,700만"],["2회 12/14","2억3,130만"],["3회 12/18","2억560만"],["4회 12/24","1억7,990만"],["5회 12/31","1억5,420만"]],
+    market:270000000, marketLabel:"2억7,000만",
+    marketSrc:"국토교통부 실거래 2021-03-18 2억7,000만원(전용 18.01㎡). 전세 2025-05 2억6,500만원·2025-11 2억7,200만원(24.94㎡ 월세), 18.01㎡ 전세 2023년 2억5,500만원. 인근 군자동 24~25㎡ 빌라 매매는 2026년 3억1,000만~3억4,900만원.",
+    marketNote:"시세 기준: 2021 실거래 2억7,000만원 + 인근 2026 시세",
+    liquidity:"2021년 준공 12세대 도시형생활주택. 매매 신고는 적지만 전세·월세 22건. 군자역·어린이대공원 인접, 세종대·건대 배후 임차 수요.",
+    rights:["HUG 임차권등기 말소 — 보증금 반환채무 미승계","현황대로 인수"],
+    caution:["5.5평 초소형 — 재판매 수요 제한","같은 건물 302호(24.94㎡)는 법원경매 2차 최저 2억8,640만원(2027-02-15 예정)으로, 면적 차이를 감안해야 함"],
+    seq:"36523", page:"5"
+  },
+  {
+    id:"geumcheon-mirim", grade:"con", type:"오피스텔", region:"서울",
+    name:"미림에이클래스 1005호",
+    addr:"서울특별시 금천구 독산동 336-8", road:"서울특별시 금천구 두산로3길 17",
+    caseNo:"2024하단1015", court:"서울회생법원", mgr:"변호사 강신우", tel:"02-2135-1290",
+    area:"전용 27.18㎡ 추정 (약 8.2평)", share:"전체 (단독 소유)",
+    price:198400000, round:"3회차", deadline:"2026-12-09 18:00", deadlineLabel:"12/9(수) 18:00",
+    bid:"등기우편 입찰 (반포대로24길 96, 202호)", deposit:"최저가의 10% (1,984만원)",
+    prev:[["1회 11/25","3억1,000만"],["2회 12/2","2억4,800만"],["3회 12/9","1억9,840만"]],
+    market:295000000, marketLabel:"2억9,500만",
+    marketSrc:"국토교통부 실거래 2023-03-30 2억9,500만원(27.18㎡ 8층), 2023-04 3억2,400만원(27.79㎡). 2026-08 전세 2억5,600만원, 2026-06~08 전세 2억5,000만~2억6,000만원.",
+    marketNote:"시세 기준: 2023 실거래 2억9,500만원",
+    liquidity:"2021년 준공 144세대. 5년간 매매 2건뿐이고 전세 179건·월세 30건으로 전세 중심 시장. 독산역 도보 8분 역세권이나 매매 환금성은 낮습니다.",
+    rights:["HUG 임차권등기 말소 — 보증금 반환채무 미승계","현황대로 인수"],
+    caution:["매매 실거래가 2023년 이후 없음 — 시세 신뢰도 낮음","전세가율 95% 수준으로 매매차익 기대 제한"],
+    seq:"36356", page:"21"
+  },
+  {
+    id:"gangseo-bluehill", grade:"con", type:"빌라", region:"서울",
+    name:"블루힐 202호",
+    addr:"서울특별시 강서구 화곡동 789-36", road:"서울특별시 강서구 화곡동 789-36",
+    caseNo:"2024하단1015", court:"서울회생법원", mgr:"변호사 강신우", tel:"02-2135-1290",
+    area:"전용 24.65~27.67㎡ 추정 (약 7.5~8.4평)", share:"전체 (단독 소유)",
+    price:193280000, round:"3회차", deadline:"2026-12-09 18:00", deadlineLabel:"12/9(수) 18:00",
+    bid:"등기우편 입찰 (반포대로24길 96, 202호)", deposit:"최저가의 10% (1,932만원)",
+    prev:[["1회 11/25","3억200만"],["2회 12/2","2억4,160만"],["3회 12/9","1억9,328만"]],
+    market:266000000, marketLabel:"2억6,600만",
+    marketSrc:"국토교통부 실거래 2026-05-20 2층 2억6,600만원(7.9평), 2022-12 3억2,100만원. 2026-11 전세 2억5,000만원(8.4평 4층). 같은 건물 201호는 2026-10-16 법원경매 낙찰 1억9,529만원(감정 2억8,100만원).",
+    marketNote:"시세 기준: 2026.05 실거래 2억6,600만원",
+    liquidity:"2020년 준공 도시형생활주택. 매매 4건·전월세 8건, 화곡동 소형 주거 수요는 꾸준. 다만 같은 건물 경매 낙찰가(1억9,529만원)가 이번 최저가와 거의 같아 추가 메리트가 크지 않습니다.",
+    rights:["HUG 임차권등기 말소 — 보증금 반환채무 미승계","현황대로 인수"],
+    caution:["임차보증금 3억200만원이 시세를 크게 웃돎","경매 낙찰가와 유사 → 4회차까지 기다릴 실익 검토"],
+    seq:"36356", page:"21"
+  },
+  {
+    id:"geumcheon-metro", grade:"con", type:"빌라", region:"서울",
+    name:"메트로타운 302호",
+    addr:"서울특별시 금천구 독산동 880-13", road:"서울특별시 금천구 문성로7길 43",
+    caseNo:"2024하단102842", court:"서울회생법원", mgr:"변호사 박세윤", tel:"02-3477-4033",
+    area:"전용 25.41~29.96㎡ 추정", share:"전체 (단독 소유)",
+    price:178560000, round:"3회차", deadline:"2026-12-16 17:00", deadlineLabel:"12/16(수) 17:00",
+    bid:"등기우편·직접 제출 (서초중앙로 152 우민빌딩 3층)", deposit:"최저가의 10% (1,785만원)",
+    prev:[["1회 12/2","2억7,900만"],["2회 12/9","2억2,320만"],["3회 12/16","1억7,856만"]],
+    market:280000000, marketLabel:"2억8,000만",
+    marketSrc:"국토교통부 실거래 2021-02-24 2층 2억8,000만원(25.41㎡). 2026년 공시가격 1억6,600만~2억9,500만원(17세대). 최근 5년 매매 신고 없음.",
+    marketNote:"시세 기준: 2021 실거래 2억8,000만원",
+    liquidity:"2021년 준공 17세대 소규모. 최근 매매 신고가 없어 유동성 판단이 어렵습니다. 독산역 도보 12분.",
+    rights:["HUG 임차권등기 말소 — 보증금 반환채무 미승계","매수인 시설물 철거 비용 부담 조건"],
+    caution:["실거래 공백 5년 — 시세 추정 신뢰도 낮음","17세대 소규모, 매도 시 시간 소요"],
+    seq:"36394", page:"18"
+  },
+  {
+    id:"guro-terarden", grade:"con", type:"빌라", region:"서울",
+    name:"테라든 502호",
+    addr:"서울특별시 구로구 개봉동 139-143", road:"서울특별시 구로구 개봉동 139-143",
+    caseNo:"2023하단103767", court:"서울회생법원", mgr:"변호사 이정현", tel:"02-537-6489",
+    area:"전용 29.88㎡ 추정 (약 9.0평)", share:"전체 (단독 소유)",
+    price:169800000, round:"5회차", deadline:"2026-12-31", deadlineLabel:"12/31(목)",
+    bid:"등기우편 입찰 (서초대로49길 18, 203호)", deposit:"최저가의 10% (1,698만원)",
+    prev:[["1회 12/8","2억8,300만"],["2회 12/14","2억5,470만"],["3회 12/18","2억2,640만"],["4회 12/24","1억9,810만"],["5회 12/31","1억6,980만"]],
+    market:247000000, marketLabel:"2억4,700만",
+    marketSrc:"국토교통부 실거래 2026-06-26 6층 2억4,700만원(29.88㎡). 2026년 공시가격 1억6,600만원. 같은 건물 303호 법원경매 낙찰 1억8,592만원(2026-08-19, 감정 2억8,000만원).",
+    marketNote:"시세 기준: 2026.06 실거래 2억4,700만원",
+    liquidity:"2021년 준공 15세대. 매매 3건·전월세 9건으로 거래는 적은 편. 오류동역 도보 12분.",
+    rights:["HUG 임차권등기 말소 — 보증금 반환채무 미승계","현황대로 인수"],
+    caution:["12/15 법원경매로 같은 건물 202호가 최저 1억7,472만원에 나옴 — 가격대가 겹쳐 경쟁 가능","경매 낙찰가(1억8,592만원)보다 낮지만 차이는 크지 않음"],
+    seq:"36526", page:"5"
+  },
+  {
+    id:"gimpo-lacrium", grade:"con", type:"오피스텔", region:"경기",
+    name:"중일라크리움 1411호",
+    addr:"경기도 김포시 구래동 6878-7", road:"경기도 김포시 김포한강10로 190",
+    caseNo:"2026하단8062", court:"서울회생법원", mgr:"변호사 윤규상", tel:"02-6081-3100",
+    area:"전용 21.273㎡ (6.4평)", share:"전체 (단독 소유)",
+    price:70000000, round:"2회차", deadline:"2026-12-08 16:00", deadlineLabel:"12/8(화) 16:00",
+    bid:"등기우편 입찰만 (서초대로49길 15, 401호)", deposit:"최저가의 10% (700만원)",
+    prev:[["1회 12/1","1억"],["2회 12/8","7,000만"],["3회 12/15","4,900만"],["4회 12/22","3,430만"]],
+    market:78000000, marketLabel:"7,800만",
+    marketSrc:"KB부동산 KB시세 2026-11-27 7,800만원. 국토교통부 실거래 2026-07-27 7,600만원(20.69㎡), 2026-07 7,500만~8,500만원. 전세 7,500만~9,500만원.",
+    marketNote:"시세 기준: KB시세 7,800만원",
+    liquidity:"2021년 준공 379세대 대단지. 최근 1년 매매 5건·전세 24건. 김포골드라인 구래역 도보 11분. 다만 김포 외곽 수요로 가격 변동성이 큽니다.",
+    rights:["HUG 임차권등기 말소 — 보증금 반환채무 미승계","현장공개 없음, 세금계산서 발행 불가"],
+    caution:["2회차 할인율 10% — 4회차(3,430만원)까지 기다리는 전략이 유리할 수 있음","임차인 퇴거 상태이나 열쇠·비밀번호만 인계, 점유 책임 없음"],
+    seq:"36354", page:"21"
+  }
+];
+
+const fmt = n => {
+  const eok = Math.floor(n/100000000), man = Math.round((n%100000000)/10000);
+  let s = "";
+  if(eok) s += eok + "억";
+  if(man) s += (eok ? " " : "") + man.toLocaleString("ko-KR") + "만";
+  return s || "0";
+};
+const disc = it => Math.round((1 - it.price/it.market) * 100);
+const enc = s => encodeURIComponent(s);
+const kakao = it => "https://map.kakao.com/link/search/" + enc(it.addr);
+const naver = it => "https://new.land.naver.com/search?query=" + enc(it.addr);
+const noticeUrl = it => "https://www.scourt.go.kr/portal/notice/realestate/RealNoticeView.work?pageIndex=" + it.page + "&bub_cd=&searchWord=&searchOption=&seq_id=" + it.seq;
+
+const state = {grade:"all", type:"all", region:"all", sort:"disc"};
+
+function filtered(){
+  let a = DATA.filter(d =>
+    (state.grade==="all" || d.grade===state.grade) &&
+    (state.type==="all" || d.type===state.type) &&
+    (state.region==="all" || d.region===state.region));
+  if(state.sort==="disc") a.sort((x,y)=>disc(y)-disc(x));
+  if(state.sort==="price") a.sort((x,y)=>x.price-y.price);
+  if(state.sort==="deadline") a.sort((x,y)=>x.deadline.localeCompare(y.deadline));
+  return a;
+}
+
+function render(){
+  const a = filtered();
+  document.getElementById("count").textContent = a.length + "건 표시";
+  document.getElementById("empty").hidden = a.length > 0;
+
+  document.getElementById("tbody").innerHTML = a.map(d=>`
+    <tr>
+      <td><span class="badge ${d.grade==="rec"?"b-rec":"b-con"}">${d.grade==="rec"?"추천":"조건부"}</span></td>
+      <td>
+        <div class="tname">${d.name}</div>
+        <div class="taddr"><a href="${kakao(d)}" target="_blank" rel="noopener noreferrer">${d.addr} ↗</a></div>
+      </td>
+      <td>${d.type}<div class="mini">${d.area}</div></td>
+      <td class="num">${fmt(d.price)}</td>
+      <td class="num">${fmt(d.market)}</td>
+      <td><span class="disc">${disc(d)}%</span></td>
+      <td><span class="mini">${d.deadlineLabel}</span><div class="mini">${d.round}</div></td>
+    </tr>`).join("");
+
+  document.getElementById("cards").innerHTML = a.map(d=>`
+    <article class="card ${d.grade}">
+      <div class="card-h">
+        <div class="card-tags">
+          <span class="badge ${d.grade==="rec"?"b-rec":"b-con"}">${d.grade==="rec"?"핵심 추천":"조건부 검토"}</span>
+          <span class="tag">${d.type}</span><span class="tag">${d.region}</span><span class="tag">${d.share}</span>
+        </div>
+        <h3>${d.name}</h3>
+        <p class="addr">${d.addr} · <a href="${kakao(d)}" target="_blank" rel="noopener noreferrer">지도</a></p>
+      </div>
+      <div class="pricebox">
+        <div>
+          <div class="p1">현재 최저매각가 (${d.round})</div>
+          <div class="p2">${fmt(d.price)}원</div>
+        </div>
+        <div class="p3">추정 시세 ${fmt(d.market)}<b>${disc(d)}% 저렴</b></div>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>사건·법원</b><span>${d.caseNo} · ${d.court}</span></div>
+        <div class="fact"><b>면적·지분</b><span>${d.area} / ${d.share}</span></div>
+        <div class="fact"><b>입찰 마감</b><span>${d.deadlineLabel}</span></div>
+        <div class="fact"><b>입찰 방식</b><span>${d.bid}</span></div>
+        <div class="fact"><b>보증금</b><span>${d.deposit}</span></div>
+        <div class="fact"><b>매각기관</b><span>${d.mgr}</span></div>
+      </div>
+      <div class="rounds">${d.prev.map((r,i)=>`<span class="r ${i===d.prev.length-1?"now":""}">${r[0]} · ${r[1]}</span>`).join("")}</div>
+      <div class="block">
+        <h4>시세 근거</h4>
+        <p>${d.marketSrc}</p>
+      </div>
+      <div class="block">
+        <h4>유동성·거래성</h4>
+        <p>${d.liquidity}</p>
+      </div>
+      <div class="block">
+        <h4>권리·명도</h4>
+        <ul>${d.rights.map(x=>`<li>${x}</li>`).join("")}</ul>
+      </div>
+      <div class="block">
+        <h4>입찰 전 확인</h4>
+        <ul>${d.caution.map(x=>`<li>${x}</li>`).join("")}</ul>
+      </div>
+      <div class="card-f">
+        <a class="btn primary" href="${noticeUrl(d)}" target="_blank" rel="noopener noreferrer">원문 공고 ↗</a>
+        <a class="btn" href="${kakao(d)}" target="_blank" rel="noopener noreferrer">카카오맵</a>
+        <a class="btn" href="${naver(d)}" target="_blank" rel="noopener noreferrer">네이버부동산</a>
+        <span class="tel">☎ <a href="tel:${d.tel.replace(/[^0-9+]/g,"")}">${d.tel}</a></span>
+      </div>
+    </article>`).join("");
+}
+
+document.querySelectorAll(".chip").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const f = btn.dataset.filter, v = btn.dataset.value;
+    state[f] = v;
+    document.querySelectorAll(`.chip[data-filter="${f}"]`).forEach(b=>b.setAttribute("aria-pressed", String(b===btn)));
+    render();
+  });
+});
+document.getElementById("sort").addEventListener("change", e=>{ state.sort = e.target.value; render(); });
+render();
+</script>
+</body>
+</html>
