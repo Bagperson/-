@@ -1,5 +1,5 @@
 {
-  "name": "수도권 상가 경매·공매 20선",
+  "name": "아파트상권 동당 500세대 상가 경·공매 15선",
   "short_name": "상가 경·공매",
   "start_url": "./",
   "scope": "./",
@@ -8,7 +8,17 @@
   "theme_color": "#111827",
   "lang": "ko",
   "icons": [
-    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
-  ]
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "description": "수도권 3~4층 상가 15건(경매 8·공매 7) — 동당 500세대 아파트상권, LTV 80%·연 5% 기준"
 }
