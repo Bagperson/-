@@ -45,6 +45,7 @@ a{color:inherit}
 .callout p{margin:0;font-size:13.5px;color:var(--ink2)}
 
 section{padding:30px 0}
+section.wrap{padding:30px 16px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}
 .sec-head h2{margin:0;font-size:clamp(18px,2.4vw,22px);letter-spacing:-.02em}
 .sec-head p{margin:0;font-size:13px;color:var(--ink3)}
@@ -566,6 +567,7 @@ document.querySelectorAll(".chip").forEach(btn=>{
   });
 });
 document.getElementById("sort").addEventListener("change", e=>{ state.sort = e.target.value; render(); });
+document.getElementById("sort").value = state.sort;
 render();
 </script>
 </body>
