@@ -2578,7 +2578,7 @@ footer{text-align:center; font-size:10.5px; color:#9ca3af; padding:18px 16px 6px
   function showCopyBox(txt){
     copyText.value = txt;
     copyBox.hidden = false;
-    try{ copyText.focus(); copyText.setSelectionRange(0, txt.length); }catch(e){}
+    try{ copyText.focus(); copyText.setSelectionRange(0, txt.length); copyText.scrollTop = 0; }catch(e){}
   }
 
   if(copyBtn){
